@@ -1,0 +1,94 @@
+baseURL = 'https://ibearu.com/'
+title = "iBear's Blog"
+theme = "PaperMod"
+languageCode = 'en'
+
+[pagination]
+  pagerSize = 5
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML", "RSS"]
+  term = ["HTML", "RSS"]
+
+[params]
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowLanguageSelector = false
+  defaultTheme = "auto"
+  disableThemeToggle = false
+  mainSections = ["posts"]
+  [params.footer]
+    hideCopyright = true
+    text = "© 2025 iBear"
+
+[params.homeInfoParams]
+    Title = "Hi, I'm Chris Liu 👋"
+    Content = "I’m a Machine Learning Engineer exploring the edges of what’s possible with AI and modern systems. After a season of standing still, I’m finding my pace again."
+    AlignSocialIconsTo = "left"
+
+[params.assets]
+  ogImage = "/images/default-og.png"
+  # Favicon assets (place files in /static/ root)
+  favicon = "favicon.ico"
+  favicon16x16 = "favicon-16x16.png"
+  favicon32x32 = "favicon-32x32.png"
+  # Temporary: point to existing files to avoid 404s
+  apple_touch_icon = "favicon-32x32.png"
+  safari_pinned_tab = "favicon-32x32.png"
+
+
+  # Optional: fine-tune search behavior
+  [params.fuseOpts]
+    iscasesensitive = false
+    threshold = 0.4
+    ignorelocation = true
+    distance = 100
+    minmatchcharlength = 1
+    limit = 50
+
+  # Social icons under the intro
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/ibearu"
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/liuchris"
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+
+[languages]
+
+  [languages.en]
+    languageName = "EN"
+    weight = 1
+    contentDir = "content/en"
+    title = "iBear's Blog"
+    [languages.en.params]
+      description = "Notes and writings"
+    [[languages.en.menu.main]]
+      name = "Home"
+      url = "/"
+      weight = 1
+    [[languages.en.menu.main]]
+      name = "Blog"
+      url = "/posts/"
+      weight = 2
+    [[languages.en.menu.main]]
+      name = "Topics"
+      url = "/topics/"
+      weight = 3
+    [[languages.en.menu.main]]
+      name = "Search"
+      pageRef = "search"
+      weight = 4

@@ -1,0 +1,35 @@
+{{- define "main" }}
+
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">{{ .Description }}</div>
+    {{- end }}
+</header>
+
+<h2>Categories</h2>
+<ul class="terms-tags">
+    {{- $cat := site.Taxonomies.categories }}
+    {{- range $name, $term := $cat }}
+    {{- with site.GetPage (printf "/categories/%s" $name) }}
+    <li>
+        <a href="{{ .Permalink }}">{{ .Name }} <sup><strong><sup>{{ $term.Count }}</sup></strong></sup></a>
+    </li>
+    {{- end }}
+    {{- end }}
+</ul>
+
+<h2>Tags</h2>
+<ul class="terms-tags">
+    {{- $tags := site.Taxonomies.tags }}
+    {{- range $name, $term := $tags }}
+    {{- with site.GetPage (printf "/tags/%s" $name) }}
+    <li>
+        <a href="{{ .Permalink }}">{{ .Name }} <sup><strong><sup>{{ $term.Count }}</sup></strong></sup></a>
+    </li>
+    {{- end }}
+    {{- end }}
+</ul>
+
+{{- end }}
+
